@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- ページタイトル -->
+    <title>福本 琉生 | Portfolio</title>
+    <!-- SEO用メタ情報 -->
+    <meta name="description"
+        content="福本琉生のポートフォリオサイト。理学療法士からフルスタックエンジニアへ転向。Java, Spring Boot, JavaScript, Tailwind CSSを使った開発実績を掲載。">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome アイコン -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <!-- Tailwind カラーカスタマイズ -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#2563eb',
+                        'primary-dark': '#1d4ed8',
+                        'secondary': '#64748b',
+                        'success': '#10b981',
+                        'accent': '#6366f1'
+                    },
+                    fontFamily: {
+                        /* Interフォントを優先使用 */
+                        'sans': ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    /* フェードインアニメーション定義 */
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        slideIn: {
+                            '0%': { opacity: '0', transform: 'translateX(-20px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' }
+                        },
+                        pulse2: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0' }
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.7s ease-out forwards',
+                        'slide-in': 'slideIn 0.6s ease-out forwards',
+                        'cursor-blink': 'pulse2 0.8s ease-in-out infinite'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ===== グローバルスタイル ===== */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* スクロールアニメーション：初期状態は非表示 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+
+        /* Intersection Observerで .visible クラスを付与 */
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* スキルバーのアニメーション */
+        .skill-bar-fill {
+            width: 0%;
+            transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ヘッダースクロール後の背景変化 */
+        .header-scrolled {
+            background-color: rgba(255, 255, 255, 0.97) !important;
+            box-shadow: 0 1px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Heroグラデーションテキスト */
+        .gradient-text {
+            background: linear-gradient(135deg, #2563eb 0%, #6366f1 50%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* カードホバーエフェクト */
+        .work-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .work-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 60px rgba(37, 99, 235, 0.12);
+        }
+
+        /* タイムラインドット */
+        .timeline-dot::before {
+            content: '';
+            position: absolute;
+            left: -41px;
+            top: 6px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #2563eb;
+            border: 4px solid white;
+            box-shadow: 0 0 0 2px #2563eb;
+        }
+
+        /* モバイルメニューアニメーション */
+        #mobile-menu {
+            transition: max-height 0.3s ease, opacity 0.3s ease;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+
+        #mobile-menu.open {
+            max-height: 300px;
+            opacity: 1;
+        }
+
+        /* タイピングカーソル */
+        .cursor::after {
+            content: '|';
+            animation: pulse2 0.8s ease-in-out infinite;
+            color: #2563eb;
+        }
+
+        @keyframes pulse2 {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 font-sans leading-relaxed">
+
+    <!-- ===== ヘッダー ===== -->
+    <header id="main-header"
+        class="bg-white/80 backdrop-blur-lg border-b border-slate-100 sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- ロゴ -->
+            <a href="#" class="text-xl font-black tracking-tight text-primary hover:opacity-80 transition">
+                Rui Fukumoto
+            </a>
+            <!-- デスクトップナビ -->
+            <nav class="space-x-8 hidden md:flex text-sm font-semibold text-slate-600">
+                <a href="#about" class="hover:text-primary transition-colors duration-200">About</a>
+                <a href="#skills" class="hover:text-primary transition-colors duration-200">Skills</a>
+                <a href="#works" class="hover:text-primary transition-colors duration-200">Works</a>
+                <a href="#experience" class="hover:text-primary transition-colors duration-200">Experience</a>
+                <a href="https://github.com/lanterndivination" target="_blank"
+                    class="bg-primary text-white px-4 py-1.5 rounded-full hover:bg-primary-dark transition-colors duration-200">
+                    <i class="fab fa-github mr-1"></i>GitHub
+                </a>
+            </nav>
+            <!-- モバイルメニューボタン -->
+            <button id="menu-btn" class="md:hidden text-slate-700 focus:outline-none" aria-label="メニューを開く">
+                <i id="menu-icon" class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+        <!-- モバイルドロワーメニュー -->
+        <div id="mobile-menu" class="md:hidden bg-white border-t border-slate-100">
+            <div class="flex flex-col px-6 py-4 space-y-3 text-sm font-semibold">
+                <a href="#about" class="text-slate-700 hover:text-primary transition"
+                    onclick="closeMobileMenu()">About</a>
+                <a href="#skills" class="text-slate-700 hover:text-primary transition"
+                    onclick="closeMobileMenu()">Skills</a>
+                <a href="#works" class="text-slate-700 hover:text-primary transition"
+                    onclick="closeMobileMenu()">Works</a>
+                <a href="#experience" class="text-slate-700 hover:text-primary transition"
+                    onclick="closeMobileMenu()">Experience</a>
+                <a href="https://github.com/lanterndivination" target="_blank"
+                    class="inline-flex items-center text-primary font-bold">
+                    <i class="fab fa-github mr-2"></i>GitHub Profile
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== HEROセクション ===== -->
+    <section
+        class="min-h-screen flex items-center bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-900 text-white relative overflow-hidden">
+        <!-- 背景装飾：ぼんやりした光の玉 -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none">
+        </div>
+
+        <div class="container mx-auto px-6 py-32 relative z-10">
+            <div class="max-w-3xl">
+                <!-- キャッチコピーバッジ -->
+                <span
+                    class="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-500/20 border border-blue-400/30 text-blue-300 rounded-full text-xs font-bold mb-6 backdrop-blur-sm">
+                    <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                    Available for Work · Web Developer / Physical Therapist
+                </span>
+                <!-- メインキャッチコピー -->
+                <h2 class="text-5xl md:text-7xl font-black mb-6 leading-tight">
+                    <span class="text-white">理学療法士から</span><br>
+                    <span class="gradient-text">フルスタックへ。</span>
+                </h2>
+                <!-- サブテキスト -->
+                <p class="text-lg md:text-xl text-slate-300 max-w-2xl mb-10 leading-relaxed">
+                    高知デジタルカレッジにて <strong class="text-white">Java 21 / Spring Boot 3</strong> を用いたシステム開発を修了。
+                    医療現場で培った<strong class="text-white">課題分析力</strong>と、AIを駆使した自走力を武器に、
+                    信頼・安心を届けるプロダクトを開発します。
+                </p>
+                <!-- CTAボタン -->
+                <div class="flex flex-wrap gap-4">
+                    <a href="#works"
+                        class="bg-primary hover:bg-primary-dark text-white px-8 py-3.5 rounded-xl font-bold transition-all duration-200 flex items-center shadow-lg shadow-blue-500/30">
+                        <i class="fas fa-folder-open mr-2"></i>作品を見る
+                    </a>
+                    <a href="https://github.com/lanterndivination" target="_blank"
+                        class="bg-white/10 hover:bg-white/20 border border-white/20 text-white px-8 py-3.5 rounded-xl font-bold transition-all duration-200 flex items-center backdrop-blur-sm">
+                        <i class="fab fa-github mr-2 text-lg"></i>GitHub Profile
+                    </a>
+                </div>
+
+                <!-- 簡易ステータス -->
+                <div class="flex flex-wrap gap-8 mt-16 text-sm">
+                    <div>
+                        <p class="text-3xl font-black text-white">4<span class="text-blue-400">+</span></p>
+                        <p class="text-slate-400 font-medium">Published Works</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-black text-white">7<span class="text-blue-400">+</span></p>
+                        <p class="text-slate-400 font-medium">Technologies</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-black text-white">1年3<span class="text-blue-400">ヶ月</span></p>
+                        <p class="text-slate-400 font-medium">理学療法士経験</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- スクロール促進アロー -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-slate-400 animate-bounce">
+            <i class="fas fa-chevron-down text-xl"></i>
+        </div>
+    </section>
+
+    <!-- ===== ABOUTセクション ===== -->
+    <section id="about" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-5xl mx-auto">
+                <!-- セクションヘッダー -->
+                <div class="flex items-center gap-4 mb-16 reveal">
+                    <span class="w-10 h-1.5 bg-gradient-to-r from-primary to-accent rounded-full"></span>
+                    <h3 class="text-3xl md:text-4xl font-black">About Me</h3>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <!-- 左：テキスト -->
+                    <div class="reveal">
+                        <h4 class="text-2xl font-bold mb-4">
+                            医療からITへ、<br><span class="gradient-text">人を支える技術</span>を追求。
+                        </h4>
+                        <p class="text-secondary leading-relaxed mb-4">
+                            理学療法士として1年3ヶ月、患者さんの回復を支援してきました。現場で感じた
+                            「テクノロジーで医療・介護をもっと良くできる」という思いから、IT分野へキャリアを転換。
+                        </p>
+                        <p class="text-secondary leading-relaxed mb-4">
+                            2025年8月より高知デジタルカレッジにてシステム開発を本格学習。
+                            Java・Spring Bootでのバックエンド開発からフロントエンドまで、
+                            <strong class="text-slate-700">フルスタックな開発スキル</strong>を修得しました。
+                        </p>
+                        <p class="text-secondary leading-relaxed">
+                            AIツールを積極的に活用した効率的な開発スタイルと、医療現場で磨いた
+                            <strong class="text-slate-700">論理的な課題解決力</strong>が私の強みです。
+                        </p>
+                    </div>
+                    <!-- 右：バッジ群 -->
+                    <div class="reveal">
+                        <div class="grid grid-cols-2 gap-4">
+                            <!-- 強みカード -->
+                            <div class="bg-blue-50 rounded-2xl p-5 border border-blue-100">
+                                <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center mb-3">
+                                    <i class="fas fa-brain text-blue-500"></i>
+                                </div>
+                                <h5 class="font-bold text-sm mb-1">論理的思考力</h5>
+                                <p class="text-xs text-secondary">医療現場で培った問題分析・構造化能力</p>
+                            </div>
+                            <div class="bg-indigo-50 rounded-2xl p-5 border border-indigo-100">
+                                <div class="w-10 h-10 bg-indigo-100 rounded-xl flex items-center justify-center mb-3">
+                                    <i class="fas fa-robot text-indigo-500"></i>
+                                </div>
+                                <h5 class="font-bold text-sm mb-1">AI活用力</h5>
+                                <p class="text-xs text-secondary">Gemini・Claude等を駆使した効率的な自走開発</p>
+                            </div>
+                            <div class="bg-green-50 rounded-2xl p-5 border border-green-100">
+                                <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center mb-3">
+                                    <i class="fas fa-heart-pulse text-green-500"></i>
+                                </div>
+                                <h5 class="font-bold text-sm mb-1">ドメイン知識</h5>
+                                <p class="text-xs text-secondary">医療・介護分野の深い業務理解</p>
+                            </div>
+                            <div class="bg-orange-50 rounded-2xl p-5 border border-orange-100">
+                                <div class="w-10 h-10 bg-orange-100 rounded-xl flex items-center justify-center mb-3">
+                                    <i class="fas fa-users text-orange-500"></i>
+                                </div>
+                                <h5 class="font-bold text-sm mb-1">チームワーク</h5>
+                                <p class="text-xs text-secondary">多職種連携・チーム演習での実践経験</p>
+                            </div>
+                        </div>
+                        <!-- 資格バッジ -->
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span
+                                class="inline-flex items-center gap-1.5 bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-full">
+                                <i class="fas fa-certificate text-amber-500"></i>理学療法士 国家資格
+                            </span>
+                            <span
+                                class="inline-flex items-center gap-1.5 bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1.5 rounded-full">
+                                <i class="fas fa-graduation-cap text-blue-500"></i>高知デジタルカレッジ 修了
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SKILLSセクション ===== -->
+    <section id="skills" class="py-24 bg-slate-50">
+        <div class="container mx-auto px-6">
+            <div class="max-w-5xl mx-auto">
+                <!-- セクションヘッダー -->
+                <div class="flex items-center gap-4 mb-16 reveal">
+                    <span class="w-10 h-1.5 bg-gradient-to-r from-primary to-accent rounded-full"></span>
+                    <h3 class="text-3xl md:text-4xl font-black">Technical Skills</h3>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12">
+                    <!-- 左：言語・フレームワーク カード一覧 -->
+                    <div class="reveal">
+                        <h4 class="text-sm font-bold text-secondary uppercase tracking-widest mb-6">Language &amp;
+                            Framework</h4>
+                        <div class="grid grid-cols-2 gap-3">
+                            <!-- Java -->
+                            <div
+                                class="flex items-center gap-3 bg-white border border-slate-100 rounded-xl p-3.5 shadow-sm">
+                                <div
+                                    class="w-9 h-9 bg-orange-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fab fa-java text-orange-500 text-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold">Java 21</p>
+                                    <p class="text-[10px] text-secondary">Spring Boot 3</p>
+                                </div>
+                            </div>
+                            <!-- JavaScript -->
+                            <div
+                                class="flex items-center gap-3 bg-white border border-slate-100 rounded-xl p-3.5 shadow-sm">
+                                <div
+                                    class="w-9 h-9 bg-yellow-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fab fa-js-square text-yellow-500 text-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold">JavaScript</p>
+                                    <p class="text-[10px] text-secondary">ES6+</p>
+                                </div>
+                            </div>
+                            <!-- HTML/CSS -->
+                            <div
+                                class="flex items-center gap-3 bg-white border border-slate-100 rounded-xl p-3.5 shadow-sm">
+                                <div
+                                    class="w-9 h-9 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fab fa-html5 text-red-500 text-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold">HTML5 / CSS3</p>
+                                    <p class="text-[10px] text-secondary">Semantic Markup</p>
+                                </div>
+                            </div>
+                            <!-- Tailwind CSS -->
+                            <div
+                                class="flex items-center gap-3 bg-white border border-slate-100 rounded-xl p-3.5 shadow-sm">
+                                <div
+                                    class="w-9 h-9 bg-cyan-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-wind text-cyan-500 text-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold">Tailwind CSS</p>
+                                    <p class="text-[10px] text-secondary">Utility-first CSS</p>
+                                </div>
+                            </div>
+                            <!-- MySQL -->
+                            <div
+                                class="flex items-center gap-3 bg-white border border-slate-100 rounded-xl p-3.5 shadow-sm">
+                                <div
+                                    class="w-9 h-9 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-database text-blue-500 text-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold">MySQL</p>
+                                    <p class="text-[10px] text-secondary">DB設計 / CRUD</p>
+                                </div>
+                            </div>
+                            <!-- jQuery -->
+                            <div
+                                class="flex items-center gap-3 bg-white border border-slate-100 rounded-xl p-3.5 shadow-sm">
+                                <div
+                                    class="w-9 h-9 bg-slate-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-code text-slate-500 text-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold">jQuery</p>
+                                    <p class="text-[10px] text-secondary">DOM操作</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 右：ツール・その他 -->
+                    <div class="reveal">
+                        <h4 class="text-sm font-bold text-secondary uppercase tracking-widest mb-6">Tools & Others</h4>
+                        <div class="grid grid-cols-2 gap-3">
+                            <!-- ツールカード（アイコン+名前） -->
+                            <div
+                                class="flex items-center gap-3 bg-white border border-slate-100 rounded-xl p-3 shadow-sm hover:shadow-md transition">
+                                <div
+                                    class="w-9 h-9 bg-slate-900 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fab fa-github text-white text-sm"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold">Git / GitHub</p>
+                                    <p class="text-[10px] text-secondary">Team Development</p>
+                                </div>
+                            </div>
+                            <div
+                                class="flex items-center gap-3 bg-white border border-slate-100 rounded-xl p-3 shadow-sm hover:shadow-md transition">
+                                <div
+                                    class="w-9 h-9 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-server text-white text-sm"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold">REST API設計</p>
+                                    <p class="text-[10px] text-secondary">Spring Boot</p>
+                                </div>
+                            </div>
+                            <div
+                                class="flex items-center gap-3 bg-white border border-slate-100 rounded-xl p-3 shadow-sm hover:shadow-md transition">
+                                <div
+                                    class="w-9 h-9 bg-purple-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-robot text-white text-sm"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold">AI活用開発</p>
+                                    <p class="text-[10px] text-secondary">Gemini / Claude</p>
+                                </div>
+                            </div>
+                            <div
+                                class="flex items-center gap-3 bg-white border border-slate-100 rounded-xl p-3 shadow-sm hover:shadow-md transition">
+                                <div
+                                    class="w-9 h-9 bg-green-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-mobile-alt text-white text-sm"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold">レスポンシブ対応</p>
+                                    <p class="text-[10px] text-secondary">Mobile-first Design</p>
+                                </div>
+                            </div>
+                            <div
+                                class="flex items-center gap-3 bg-white border border-slate-100 rounded-xl p-3 shadow-sm hover:shadow-md transition">
+                                <div
+                                    class="w-9 h-9 bg-orange-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-sitemap text-white text-sm"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold">要件定義</p>
+                                    <p class="text-[10px] text-secondary">上流工程設計</p>
+                                </div>
+                            </div>
+                            <div
+                                class="flex items-center gap-3 bg-white border border-slate-100 rounded-xl p-3 shadow-sm hover:shadow-md transition">
+                                <div
+                                    class="w-9 h-9 bg-rose-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-file-medical text-white text-sm"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold">医療ドメイン知識</p>
+                                    <p class="text-[10px] text-secondary">PT国家資格保有</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== WORKSセクション ===== -->
+    <section id="works" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-5xl mx-auto">
+                <!-- セクションヘッダー -->
+                <div class="flex items-center gap-4 mb-4 reveal">
+                    <span class="w-10 h-1.5 bg-gradient-to-r from-primary to-accent rounded-full"></span>
+                    <h3 class="text-3xl md:text-4xl font-black">Published Works</h3>
+                </div>
+                <p class="text-secondary mb-16 reveal">実際に公開・稼働しているプロダクトをご紹介します。</p>
+
+                <div class="grid md:grid-cols-2 gap-8">
+
+                    <!-- Work 1: アールハーツ LP -->
+                    <div class="work-card bg-white rounded-3xl p-8 border border-slate-100 shadow-sm reveal">
+                        <!-- カラーアクセントバー -->
+                        <div class="h-1.5 -mx-8 -mt-8 mb-8 rounded-t-3xl bg-gradient-to-r from-blue-500 to-cyan-400">
+                        </div>
+                        <div class="flex justify-between items-start mb-4">
+                            <h4 class="text-xl font-black">アールハーツ LP</h4>
+                            <span
+                                class="px-3 py-1 bg-blue-50 text-blue-600 text-[10px] font-bold rounded-full border border-blue-100">
+                                🌐 Live on GitHub Pages
+                            </span>
+                        </div>
+                        <p class="text-secondary text-sm mb-6 leading-relaxed">
+                            居宅介護支援事業所の信頼感を伝えるランディングページ。
+                            理学療法士としてのドメイン知識を活かし、温かみのあるデザインと
+                            高いレスポンシブ性能を Tailwind CSS で実現。
+                        </p>
+                        <!-- 技術タグ -->
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span
+                                class="px-2.5 py-1 bg-slate-100 text-slate-600 text-[10px] font-bold rounded-full">HTML/CSS</span>
+                            <span
+                                class="px-2.5 py-1 bg-slate-100 text-slate-600 text-[10px] font-bold rounded-full">Tailwind
+                                CSS</span>
+                            <span
+                                class="px-2.5 py-1 bg-slate-100 text-slate-600 text-[10px] font-bold rounded-full">Font
+                                Awesome</span>
+                            <span
+                                class="px-2.5 py-1 bg-slate-100 text-slate-600 text-[10px] font-bold rounded-full">Responsive
+                                Design</span>
+                        </div>
+                        <!-- リンク（サイトリンク削除、Codeのみ） -->
+                        <div class="flex gap-4 pt-4 border-t border-slate-100">
+                            <a href="https://github.com/lanterndivination/r-hearts" target="_blank"
+                                class="flex-1 text-center bg-slate-100 text-slate-700 text-sm font-bold py-2.5 rounded-xl hover:bg-slate-200 transition-colors">
+                                <i class="fab fa-github mr-1.5"></i>Code
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Work 2: Orenchi -->
+                    <div class="work-card bg-white rounded-3xl p-8 border border-slate-100 shadow-sm reveal">
+                        <div
+                            class="h-1.5 -mx-8 -mt-8 mb-8 rounded-t-3xl bg-gradient-to-r from-green-500 to-emerald-400">
+                        </div>
+                        <div class="flex justify-between items-start mb-4">
+                            <h4 class="text-xl font-black">メニュー管理「Orenchi」</h4>
+                            <span
+                                class="px-3 py-1 bg-green-50 text-green-600 text-[10px] font-bold rounded-full border border-green-100">
+                                ⚡ Web Application
+                            </span>
+                        </div>
+                        <p class="text-secondary text-sm mb-6 leading-relaxed">
+                            飲食店のメニュー管理を効率化するWebアプリ。
+                            JavaScript を用いた動的なコンテンツ操作と、
+                            使いやすさを重視した直感的な UI デザインが特徴。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span
+                                class="px-2.5 py-1 bg-slate-100 text-slate-600 text-[10px] font-bold rounded-full">JavaScript</span>
+                            <span
+                                class="px-2.5 py-1 bg-slate-100 text-slate-600 text-[10px] font-bold rounded-full">UI/UX
+                                Design</span>
+                            <span
+                                class="px-2.5 py-1 bg-slate-100 text-slate-600 text-[10px] font-bold rounded-full">動的コンテンツ操作</span>
+                        </div>
+                        <!-- リンク（サイトリンク削除、GitHubコードのみ・正しいURL） -->
+                        <div class="flex gap-4 pt-4 border-t border-slate-100">
+                            <a href="https://github.com/lanterndivination/orennchi" target="_blank"
+                                class="flex-1 text-center bg-slate-100 text-slate-700 text-sm font-bold py-2.5 rounded-xl hover:bg-slate-200 transition-colors">
+                                <i class="fab fa-github mr-1.5"></i>Code
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Work 3: Fortune Pillar -->
+                    <div class="work-card bg-white rounded-3xl p-8 border border-slate-100 shadow-sm reveal">
+                        <div
+                            class="h-1.5 -mx-8 -mt-8 mb-8 rounded-t-3xl bg-gradient-to-r from-purple-500 to-violet-400">
+                        </div>
+                        <div class="flex justify-between items-start mb-4">
+                            <h4 class="text-xl font-black">Fortune Pillar (四柱推命)</h4>
+                            <span
+                                class="px-3 py-1 bg-purple-50 text-purple-600 text-[10px] font-bold rounded-full border border-purple-100">
+                                🔮 Public Tool
+                            </span>
+                        </div>
+                        <p class="text-secondary text-sm mb-6 leading-relaxed">
+                            占い師としての専門知識をデジタル化した四柱推命ツール。
+                            複雑な干支・五行の算出アルゴリズムを JavaScript で実装し、
+                            誰でも手軽に運勢を確認できる環境を構築。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span
+                                class="px-2.5 py-1 bg-slate-100 text-slate-600 text-[10px] font-bold rounded-full">JavaScript</span>
+                            <span
+                                class="px-2.5 py-1 bg-slate-100 text-slate-600 text-[10px] font-bold rounded-full">アルゴリズム実装</span>
+                            <span
+                                class="px-2.5 py-1 bg-slate-100 text-slate-600 text-[10px] font-bold rounded-full">GitHub
+                                Pages</span>
+                        </div>
+                        <div class="flex gap-4 pt-4 border-t border-slate-100">
+                            <a href="https://lanterndivination.github.io/fortunepillar/" target="_blank"
+                                class="flex-1 text-center bg-primary text-white text-sm font-bold py-2.5 rounded-xl hover:bg-primary-dark transition-colors">
+                                <i class="fas fa-external-link-alt mr-1.5"></i>サイトを見る
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Work 4: 占いホームページ (divination_design) -->
+                    <div class="work-card bg-white rounded-3xl p-8 border border-slate-100 shadow-sm reveal">
+                        <div class="h-1.5 -mx-8 -mt-8 mb-8 rounded-t-3xl bg-gradient-to-r from-orange-500 to-amber-400">
+                        </div>
+                        <div class="flex justify-between items-start mb-4">
+                            <h4 class="text-xl font-black">占い師 ホームページ</h4>
+                            <span
+                                class="px-3 py-1 bg-orange-50 text-orange-600 text-[10px] font-bold rounded-full border border-orange-100">
+                                🌐 Live on GitHub Pages
+                            </span>
+                        </div>
+                        <p class="text-secondary text-sm mb-6 leading-relaxed">
+                            自身の占い師活動をPRするためのホームページ。
+                            星空・幻想的なデザインをテーマに、サービス紹介・予約導線を
+                            Tailwind CSS でレスポンシブに構築。
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span
+                                class="px-2.5 py-1 bg-slate-100 text-slate-600 text-[10px] font-bold rounded-full">HTML/CSS</span>
+                            <span
+                                class="px-2.5 py-1 bg-slate-100 text-slate-600 text-[10px] font-bold rounded-full">Tailwind
+                                CSS</span>
+                            <span
+                                class="px-2.5 py-1 bg-slate-100 text-slate-600 text-[10px] font-bold rounded-full">GitHub
+                                Pages</span>
+                        </div>
+                        <div class="flex gap-4 pt-4 border-t border-slate-100">
+                            <a href="https://lanterndivination.github.io/divination_design/" target="_blank"
+                                class="flex-1 text-center bg-primary text-white text-sm font-bold py-2.5 rounded-xl hover:bg-primary-dark transition-colors">
+                                <i class="fas fa-external-link-alt mr-1.5"></i>サイトを見る
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== EXPERIENCEセクション ===== -->
+    <section id="experience" class="py-24 bg-slate-50">
+        <div class="container mx-auto px-6">
+            <div class="max-w-3xl mx-auto">
+                <!-- セクションヘッダー -->
+                <div class="flex items-center gap-4 mb-16 reveal">
+                    <span class="w-10 h-1.5 bg-gradient-to-r from-primary to-accent rounded-full"></span>
+                    <h3 class="text-3xl md:text-4xl font-black">Experience</h3>
+                </div>
+
+                <!-- タイムライン -->
+                <div class="relative border-l-2 border-slate-200 pl-10 ml-2">
+
+                    <!-- 研修：高知デジタルカレッジ -->
+                    <div class="mb-12 relative timeline-dot reveal">
+                        <span
+                            class="inline-block text-sm font-bold text-primary bg-blue-50 px-3 py-1 rounded-full mb-3">
+                            2025.08 — 2026.01
+                        </span>
+                        <h4 class="text-xl font-black mb-1">令和7年度 システム開発人材育成講座</h4>
+                        <p class="text-sm text-secondary italic mb-4">高知デジタルカレッジ（運営：株式会社SHIFT PLUS / コードキャンプ株式会社）</p>
+                        <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
+                            <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">修了内容 & 評価</p>
+                            <ul class="space-y-3">
+                                <li class="flex items-start gap-3 text-sm text-secondary">
+                                    <i class="fas fa-check-circle text-success mt-0.5 flex-shrink-0"></i>
+                                    <span><strong class="text-slate-700">Java 21 / Spring Boot
+                                            3：</strong>構造的プログラミングからRESTful WebアプリをフルスタックでAPIサーバまで実装。</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-sm text-secondary">
+                                    <i class="fas fa-check-circle text-success mt-0.5 flex-shrink-0"></i>
+                                    <span><strong class="text-slate-700">データベース設計：</strong>MySQL
+                                        を使用したER図設計・正規化・CRUD実装を習得。</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-sm text-secondary">
+                                    <i class="fas fa-check-circle text-success mt-0.5 flex-shrink-0"></i>
+                                    <span><strong
+                                            class="text-slate-700">チーム演習：</strong>仮想プロジェクトにて要件定義・基本設計・詳細設計などの上流工程を経験。</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-sm text-secondary">
+                                    <i class="fas fa-star text-amber-400 mt-0.5 flex-shrink-0"></i>
+                                    <span><strong
+                                            class="text-slate-700">講師推薦：</strong>「AIを駆使した効率的な学習姿勢」「粘り強く課題に向き合う継続力」を高く評価。</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 理学療法士 -->
+                    <div class="mb-12 relative timeline-dot reveal">
+                        <span
+                            class="inline-block text-sm font-bold text-secondary bg-slate-100 px-3 py-1 rounded-full mb-3">
+                            1年3ヶ月 (〜2025.07)
+                        </span>
+                        <h4 class="text-xl font-black mb-1">理学療法士</h4>
+                        <p class="text-sm text-secondary italic mb-4">医療機関・介護施設（高知県内）</p>
+                        <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm">
+                            <ul class="space-y-3">
+                                <li class="flex items-start gap-3 text-sm text-secondary">
+                                    <i class="fas fa-check-circle text-success mt-0.5 flex-shrink-0"></i>
+                                    <span>整形外科・神経内科・介護老人保健施設での臨床経験を積む。</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-sm text-secondary">
+                                    <i class="fas fa-check-circle text-success mt-0.5 flex-shrink-0"></i>
+                                    <span>多職種チームでの連携・ケアカンファレンスでのコミュニケーション能力を培う。</span>
+                                </li>
+                                <li class="flex items-start gap-3 text-sm text-secondary">
+                                    <i class="fas fa-check-circle text-success mt-0.5 flex-shrink-0"></i>
+                                    <span>患者さんの回復を支援する中で、テクノロジーによる改善への関心が芽生えた。</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== フッター ===== -->
+    <footer class="py-16 bg-slate-900 text-white">
+        <div class="container mx-auto px-6 text-center">
+            <!-- ロゴ -->
+            <p class="text-2xl font-black mb-2 text-white">Rui Fukumoto</p>
+            <p class="text-sm text-slate-400 mb-8">Web Developer × Physical Therapist</p>
+            <!-- SNSリンク -->
+            <div class="flex justify-center gap-5 mb-10">
+                <a href="https://github.com/lanterndivination" target="_blank"
+                    class="w-11 h-11 bg-white/10 hover:bg-white/20 border border-white/10 rounded-full flex items-center justify-center transition-all duration-200 hover:scale-110">
+                    <i class="fab fa-github text-lg"></i>
+                </a>
+                <!-- Note (記事投稿プラットフォーム) -->
+                <a href="https://note.com/" target="_blank"
+                    class="w-11 h-11 bg-white/10 hover:bg-white/20 border border-white/10 rounded-full flex items-center justify-center transition-all duration-200 hover:scale-110">
+                    <i class="fas fa-pen-nib text-lg"></i>
+                </a>
+            </div>
+            <!-- コピーライト -->
+            <p class="text-xs text-slate-500">© 2026 Rui Fukumoto. Built with Passion &amp; Code.</p>
+        </div>
+    </footer>
+
+    <!-- ===== JavaScript ===== -->
+    <script>
+        // ---- ヘッダー：スクロールで背景を変化させる ----
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 30) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+        });
+
+        // ---- モバイルメニューの開閉 ----
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        menuBtn.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.toggle('open');
+            // アイコンをバーガー↔クロスで切り替え
+            menuIcon.className = isOpen ? 'fas fa-times text-xl' : 'fas fa-bars text-xl';
+        });
+
+        // モバイルメニューを閉じる（リンクをクリック時に呼ぶ）
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('open');
+            menuIcon.className = 'fas fa-bars text-xl';
+        }
+
+        // ---- Intersection Observer：スクロールフェードイン ----
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target); // 一度だけ実行
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // .reveal クラスを持つ要素すべてを監視
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // ---- スキルバーアニメーション ----
+        // スキルバーが画面に入ったとき、data-width の幅まで伸ばす
+        const skillBarObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+                        const targetWidth = bar.dataset.width;
+                        // 少し遅延させてからアニメーション開始（視覚的に自然に見せる）
+                        setTimeout(() => {
+                            bar.style.width = targetWidth + '%';
+                        }, 200);
+                    });
+                    skillBarObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        const skillSection = document.getElementById('skills');
+        if (skillSection) skillBarObserver.observe(skillSection);
+    </script>
+
+</body>
+
+</html>
