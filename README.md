@@ -22,17 +22,17 @@
 
 ## プロジェクト構成
 
-- `portfolio.html` - メインのポートフォリオページ
+- `index.html` - メインのポートフォリオページ
 - `README.md` - このファイル
 
 ## ローカルでの開発
 
-リポジトリをクローンしてブラウザで `portfolio.html` を開くだけで動作します。
+リポジトリをクローンしてブラウザで `index.html` を開くだけで動作します。
 
 ```bash
 git clone https://github.com/lanterndivination/my-portfolio.git
 cd my-portfolio
-open portfolio.html
+open index.html
 ```
 
 ## GitHubへのプッシュ方法
